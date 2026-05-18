@@ -169,7 +169,41 @@ const token = jwt.sign(
     catch(err){
         console.log(err.message);
     }
-})
+});
+
+app.put("/updateassign/:id", async (req, res) => {
+
+  const { id } = req.params;
+
+  const { assignedto } = req.body;
+
+  try {
+
+    await pool.query(
+      `
+      UPDATE todolist
+      SET assignedto = $1
+      WHERE id = $2
+      `,
+      [assignedto, id]
+    );
+
+    res.json({
+      message: "Assigned User Updated"
+    });
+
+  } catch (err) {
+
+    console.log(err);
+
+    res.status(500).json({
+      error: err.message
+    });
+
+  }
+
+});
+
 app.listen(Port, () => {
     console.log(`Server Running at ${Port}`);
 });
