@@ -61,7 +61,7 @@ app.put('/updatestatus/:id',async(req,res)=>{
     const {status}=req.body;
     const {id}=req.params;
     try{
-        const data=await pool.query(`Update todolist set status=$1 where id=$2`,[status,id]);
+        const data=await pool.query(`Update todolist set status=$1 where id=$2 returning *`,[status,id]);
         res.json({
             message:"Task UpdateSuccesfully",
             data:data.rows
