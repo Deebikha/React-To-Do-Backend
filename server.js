@@ -151,6 +151,11 @@ app.get('/login', async (req, res) => {
                 message: "Password Incorrect"
             });
         }
+        if(user.status===3){
+            return res.status(400).json({
+                message:"This User Id is Blocked"
+            });
+        }
         const token = jwt.sign(
             {
                 userId: user.uid,
@@ -300,6 +305,11 @@ app.put('/changepassword/:id', async (req, res) => {
             });
 
         }
+        if(user.status===3){
+            return res.status(400).json({
+                message:'Blocked User'
+            });
+        }
 
         const encryptNewPassword =
             Cryptojs.AES.encrypt(
@@ -379,6 +389,11 @@ app.put('/forgotpassword', async (req, res) => {
                 message: 'User Not Found'
             });
 
+        }
+        if(data.rows[0].status===3){
+            return res.status(400).json({
+                message: 'User Blocked'
+            });
         }
 
         const encryptedPassword =
